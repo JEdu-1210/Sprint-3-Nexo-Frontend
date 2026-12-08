@@ -11,10 +11,10 @@ Pendiente: Agregar el identifiacdor del commit de este paso
 
 ## Módulo 4 · Primer proyecto React y Vite
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo:`labs/vite/src/App.tsx` usa `App` para cargar el catálogo y guardar el héroe seleccionado. `labs/vite/src/TarjetaHeroe.tsx` muestra cada héroe y llama a `onReclutar` cuando pulso el botón. Ambos usan el tipo `Heroe` de `packages/dominio/tipos.ts`.
+Prueba o captura:El catálogo mostró 18 héroes. Al reclutar primero a Voltaria y después a Bruma, el nombre seleccionado cambió en pantalla. Ejecuté `npm run build`; TypeScript pasó sin errores y Vite generó el HTML, el CSS y el JavaScript en 1.43 s.
+Qué aprendí:Cada tarjeta recibe su héroe por props. Dejé la selección en `App` porque el nombre elegido se muestra encima de todo el catálogo. El botón comunica la elección mediante `onReclutar`.
+Pendiente:Registrar el identificador del commit.
 
 ## Módulo 3 · TypeScript profundizado
 
