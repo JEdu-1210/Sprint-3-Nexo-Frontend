@@ -1,36 +1,70 @@
 import { useEffect, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
+import {
+  esObjeto,
+  esquemaCatalogo,
+  type EstadoCarga,
+} from "../../../packages/dominio/estado";
 
 export function App() {
-  const [heroes, setHeroes] = useState<Heroe[]>([]);
-  const [error, setError] = useState("");
-  const [cargando, setCargando] = useState(true);
+  const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
+    estado: "cargando",
+  });
   const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
   useEffect(() => {
     const controller = new AbortController();
-    setCargando(true);
-    setError("");
-    fetch(
-      (import.meta.env.VITE_API_URL ||
-        "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo",
-      { signal: controller.signal },
-    )
-      .then((r) => {
-        if (!r.ok) throw new Error("No pudimos cargar los héroes");
-        return r.json();
-      })
-      .then((datos) => {
-        if (!Array.isArray(datos.heroes)) throw new Error("Catálogo inválido");
-        setHeroes(datos.heroes);
-      })
-      .catch((e) => {
-        if (!controller.signal.aborted) setError(String(e));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setCargando(false);
-      });
+    const base =
+      import.meta.env.VITE_API_URL ||
+      "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
+
+    async function cargarCatalogo() {
+      setCarga({ estado: "cargando" });
+
+      try {
+        const respuesta = await fetch(`${base}/catalogo`, {
+          signal: controller.signal,
+        });
+
+        if (!respuesta.ok) {
+          throw new Error("No pudimos cargar los héroes.");
+        }
+
+        const json: unknown = await respuesta.json();
+
+        if (!esObjeto(json) || !("heroes" in json)) {
+          throw new Error(
+            "El catálogo recibido debe contener la propiedad heroes.",
+          );
+        }
+
+        const resultado = esquemaCatalogo.safeParse(json);
+
+        if (!resultado.success) {
+          const campo = resultado.error.issues[0]?.path.join(".");
+          throw new Error(
+            `Dato inválido en el catálogo: ${campo || "catálogo"}.`,
+          );
+        }
+
+        if (!controller.signal.aborted) {
+          setCarga({ estado: "listo", datos: resultado.data.heroes });
+        }
+      } catch (error: unknown) {
+        if (controller.signal.aborted) return;
+
+        setCarga({
+          estado: "error",
+          mensaje:
+            error instanceof Error
+              ? error.message
+              : "Error al cargar el catálogo.",
+        });
+      }
+    }
+
+    void cargarCatalogo();
     return () => controller.abort();
   }, [intento]);
   return (
@@ -40,16 +74,16 @@ export function App() {
         <h1>NEXO · Central de héroes</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
-      {cargando ? (
+      {carga.estado === "cargando" ? (
         <p role="status">Buscando héroes…</p>
-      ) : error ? (
+      ) : carga.estado=== "error" ? (
         <div role="alert">
-          <p>{error}</p>
+          <p>{carga.mensaje}</p>
           <button onClick={() => setIntento((n) => n + 1)}>Reintentar</button>
         </div>
       ) : (
         <>
-          <h2>{heroes.length} héroes disponibles</h2>
+          <h2>{carga.datos.length} héroes disponibles</h2>
           <p role="status">
             {seleccionado
               ? `Héroe seleccionado: ${seleccionado.nombre}`
@@ -57,7 +91,7 @@ export function App() {
           </p>
 
           <div className="catalogo">
-            {heroes.map((heroe) => (
+            {carga.datos.map((heroe) => (
               <TarjetaHeroe
                 key={heroe.id}
                 heroe={heroe}

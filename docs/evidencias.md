@@ -18,10 +18,10 @@ Pendiente:Registrar el identificador del commit.
 
 ## Módulo 3 · TypeScript profundizado
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/estado.ts` define `EstadoCarga<T>`, `esObjeto` y `esquemaCatalogo`. `App` los usa en `labs/vite/src/App.tsx` al cargar el catálogo.
+Prueba o captura: `npm run typecheck` pasó. Probé `labs/vite/public/fixtures/catalogo-invalido.json` con el coste como texto y la interfaz mostró `heroes.0.coste` y el botón Reintentar. Al cambiar únicamente el coste al número 18, apareció la tarjeta y pude seleccionar al héroe.
+Qué aprendí: TypeScript me obliga a comprobar que el estado es "listo" antes de leer los héroes. Zod comprueba los valores del JSON cuando llega la respuesta y detecta si el coste viene como texto.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Funciones flecha y anónimas
 

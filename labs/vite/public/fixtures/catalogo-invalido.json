@@ -1,0 +1,13 @@
+{
+  "heroes": [
+    {
+      "id": 1,
+      "nombre": "Héroe de prueba",
+      "rol": "Vanguardia",
+      "coste": "18",
+      "fuerza": 10,
+      "inteligencia": 12,
+      "velocidad": 9
+    }
+  ]
+}
