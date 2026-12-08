@@ -6,11 +6,13 @@ import {
   esquemaCatalogo,
   type EstadoCarga,
 } from "../../../packages/dominio/estado";
+import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
     estado: "cargando",
   });
+  const [busqueda, setBusqueda] = useState("");
   const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
   useEffect(() => {
@@ -67,6 +69,10 @@ export function App() {
     void cargarCatalogo();
     return () => controller.abort();
   }, [intento]);
+
+  const heroesVisibles =
+    carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
+
   return (
     <main>
       <header>
@@ -76,14 +82,29 @@ export function App() {
       </header>
       {carga.estado === "cargando" ? (
         <p role="status">Buscando héroes…</p>
-      ) : carga.estado=== "error" ? (
+      ) : carga.estado === "error" ? (
         <div role="alert">
           <p>{carga.mensaje}</p>
           <button onClick={() => setIntento((n) => n + 1)}>Reintentar</button>
         </div>
       ) : (
         <>
-          <h2>{carga.datos.length} héroes disponibles</h2>
+          <label>
+            Buscar héroe por nombre
+            <input
+              type="search"
+              value={busqueda}
+              onChange={(evento) => setBusqueda(evento.target.value)}
+              placeholder="Ej. Bruma"
+            />
+          </label>
+
+          <h2>
+            {heroesVisibles.length}{" "}
+            {heroesVisibles.length === 1
+              ? "héroe disponible"
+              : "héroes disponibles"}
+          </h2>
           <p role="status">
             {seleccionado
               ? `Héroe seleccionado: ${seleccionado.nombre}`
@@ -91,7 +112,7 @@ export function App() {
           </p>
 
           <div className="catalogo">
-            {carga.datos.map((heroe) => (
+            {heroesVisibles.map((heroe) => (
               <TarjetaHeroe
                 key={heroe.id}
                 heroe={heroe}

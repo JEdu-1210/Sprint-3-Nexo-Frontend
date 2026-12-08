@@ -25,10 +25,10 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Funciones flecha y anónimas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `packages/dominio/filtrar.ts` exporta `filtrarHeroes`. En `labs/vite/src/App.tsx`, `onChange` actualiza la búsqueda y `heroesVisibles` determina qué tarjetas aparecen.
+Prueba o captura: La plataforma aprobó los tres grupos de casos. En la app escribí `co` y el contador mostró 2 héroes: Cobalto y Eco.
+Qué aprendí: El callback de `filter` recibe un héroe a la vez y puede leer `busqueda` porque está definida en la función exterior. Ese cierre léxico permite reutilizar el texto normalizado para comparar todos los nombres.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Recorrer arrays y objetos
 
