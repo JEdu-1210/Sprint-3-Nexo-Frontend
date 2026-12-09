@@ -1,7 +1,7 @@
 import type { Heroe } from "./tipos";
 
 export function reclutar(equipo: Heroe[], heroe: Heroe): Heroe[] {
-  const existe = equipo.some(h => h.id === heroe.id);
+  const existe = equipo.some((h) => h.id === heroe.id);
 
   if (existe || equipo.length >= 4) {
     return equipo;

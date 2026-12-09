@@ -138,10 +138,17 @@ la adaptación a diferentes tamaños de pantalla.
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: package.json, eslint.config.js,
+.prettierrc, .prettierignore y vitest.config.ts.
+Prueba o captura: Ejecuté ESLint con cero errores y
+cuatro advertencias. Prettier verificó correctamente
+el formato. TypeScript terminó sin errores, Vitest
+aprobó dos pruebas y Vite generó el build en 148 ms.
+Qué aprendí: Configuré herramientas para detectar
+errores, mantener un formato consistente, comprobar
+tipos y automatizar pruebas antes de compilar.
+Pendiente: Verificar alias, variables de ambiente
+y documentar la revisión de un Pull Request.
 
 ## Módulo 3 · Testing frontend
 

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { useCatalogo } from "./useCatalogo";
 import type { Heroe } from "../../../packages/dominio/tipos";
-import { TarjetaHeroe } from "./TarjetaHeroe";
-import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { TarjetaHeroe } from "@/TarjetaHeroe";
+import { filtrarHeroes } from "@dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { sumarCreditos } from "../../../packages/dominio/reclutar";
 import { useEquipo } from "./EquipoContext";

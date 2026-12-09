@@ -17,11 +17,10 @@ export function useCatalogo(url: string) {
       setCarga({ estado: "cargando" });
 
       try {
-        const [json, { esObjeto, esquemaCatalogo }] =
-          await Promise.all([
-            cargarJSON<unknown>(url, controller.signal),
-            import("../../../packages/dominio/estado"),
-          ]);
+        const [json, { esObjeto, esquemaCatalogo }] = await Promise.all([
+          cargarJSON<unknown>(url, controller.signal),
+          import("../../../packages/dominio/estado"),
+        ]);
 
         if (!esObjeto(json) || !("heroes" in json)) {
           throw new Error("Catálogo inválido");
@@ -45,9 +44,10 @@ export function useCatalogo(url: string) {
 
         setCarga({
           estado: "error",
-          mensaje: error instanceof Error
-            ? error.message
-            : "Error al cargar el catálogo",
+          mensaje:
+            error instanceof Error
+              ? error.message
+              : "Error al cargar el catálogo",
         });
       }
     }
@@ -58,7 +58,7 @@ export function useCatalogo(url: string) {
   }, [url, intento]);
 
   function reintentar() {
-    setIntento(anterior => anterior + 1);
+    setIntento((anterior) => anterior + 1);
   }
 
   return {
