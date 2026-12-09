@@ -7,6 +7,7 @@ import {
   type EstadoCarga,
 } from "../../../packages/dominio/estado";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { resumirEquipo } from "../../../packages/dominio/resumir";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
@@ -15,6 +16,7 @@ export function App() {
   const [busqueda, setBusqueda] = useState("");
   const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
+  const [equipo, setEquipo] = useState<Heroe[]>([]);
   useEffect(() => {
     const controller = new AbortController();
     const base =
@@ -72,6 +74,20 @@ export function App() {
 
   const heroesVisibles =
     carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
+  function reclutar(heroe: Heroe) {
+    const existe = equipo.some((integrante) => integrante.id === heroe.id);
+
+    if (existe || equipo.length >= 4) return;
+
+    setEquipo([...equipo, heroe]);
+    setSeleccionado(heroe);
+  }
+
+  function eliminarHeroe(id: number) {
+    setEquipo(equipo.filter((heroe) => heroe.id !== id));
+  }
+
+  const resumen = resumirEquipo(equipo);
 
   return (
     <main>
@@ -80,6 +96,20 @@ export function App() {
         <h1>NEXO · Central de héroes</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
+      <section>
+        <h2>Mi equipo ({equipo.length}/4)</h2>
+
+        <p>Coste total: {resumen.coste} créditos</p>
+        <p>Potencia: {resumen.potencia}</p>
+        <p>Roles: {resumen.roles.join(", ") || "Sin roles"}</p>
+
+        {equipo.map((heroe) => (
+          <div key={heroe.id}>
+            <span>{heroe.nombre} </span>
+            <button onClick={() => eliminarHeroe(heroe.id)}>Eliminar</button>
+          </div>
+        ))}
+      </section>
       {carga.estado === "cargando" ? (
         <p role="status">Buscando héroes…</p>
       ) : carga.estado === "error" ? (
@@ -116,7 +146,7 @@ export function App() {
               <TarjetaHeroe
                 key={heroe.id}
                 heroe={heroe}
-                onReclutar={setSeleccionado}
+                onReclutar={reclutar}
               />
             ))}
           </div>

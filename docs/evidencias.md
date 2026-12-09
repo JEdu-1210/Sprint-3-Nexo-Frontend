@@ -32,17 +32,17 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Recorrer arrays y objetos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/resumir.ts, función resumirEquipo, integrada en App.tsx.
+Prueba o captura: Las pruebas de la plataforma fueron aprobadas. Recluté cuatro héroes y obtuve 114 créditos, 261 de potencia y tres roles únicos.
+Qué aprendí: Utilicé reduce para acumular valores, map para extraer roles, Set para eliminar duplicados, some para comprobar integrantes y Object.entries para recorrer las estadísticas de cada héroe.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Spread y rest
 
 Archivo y símbolo:
 Prueba o captura:
 Qué aprendí:
-Pendiente:
+Pendiente: 
 
 ## Módulo 3 · JavaScript moderno
 

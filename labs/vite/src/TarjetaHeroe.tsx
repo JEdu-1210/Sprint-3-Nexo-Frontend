@@ -7,6 +7,11 @@ type Props = {
 
 export function TarjetaHeroe({ heroe, onReclutar }: Props) {
   const arte = heroe.arte;
+  const estadisticas = {
+    Fuerza: heroe.fuerza,
+    Inteligencia: heroe.inteligencia,
+    Velocidad: heroe.velocidad,
+  };
 
   return (
     <article>
@@ -27,6 +32,11 @@ export function TarjetaHeroe({ heroe, onReclutar }: Props) {
         <small>{heroe.rol}</small>
         <h3>{heroe.nombre}</h3>
         <p>{heroe.coste} créditos</p>
+        {Object.entries(estadisticas).map(([nombre, valor]) => (
+          <p key={nombre}>
+            {nombre}: {valor}
+          </p>
+        ))}
         <button type="button" onClick={() => onReclutar(heroe)}>
           Reclutar
         </button>
