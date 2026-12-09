@@ -152,10 +152,29 @@ y documentar la revisión de un Pull Request.
 
 ## Módulo 3 · Testing frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+**Requisito**
+Comprobar las reglas del equipo y el comportamiento
+de los componentes mediante pruebas automatizadas.
+
+**Archivos**
+
+- tests/equipo.contrato.ts
+- tests/equipo.test.ts
+- tests/unit/creditos.test.ts
+- tests/EstadoCatalogo.test.tsx
+  **Prueba realizada**
+  Ejecuté npm test con Vitest.
+  Resultado: 3 archivos aprobados y 13 pruebas exitosas.
+  ![alt text](image.png)
+  **Qué aprendí**
+  Aprendí a comprobar las reglas del equipo, evitar duplicados,
+  controlar el máximo de integrantes y verificar que el estado
+  original no sea modificado. También utilicé React Testing
+  Library para comprobar los estados de carga, error, catálogo
+  vacío y selección de héroes.
+  **Pendiente**
+  Pruebas E2E de autenticación, creación de equipos,
+  persistencia y autorización.
 
 ## Módulo 4 · Meta-frameworks
 
