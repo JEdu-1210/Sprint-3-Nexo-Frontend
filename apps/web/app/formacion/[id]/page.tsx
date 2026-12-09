@@ -25,7 +25,7 @@ export default async function Formacion({ params }: Props) {
       </Pendiente>
       <div className="dos-columnas">
         <section aria-label="Héroes disponibles">
-          <FiltrosCatalogo />
+          <FiltrosCatalogo heroes={[]} />
           <Pendiente pasos={[17, 25]} titulo="Héroes para reclutar">
             Reutiliza la lista del catálogo con TarjetaHeroe. El botón Reclutar
             despacha

@@ -1,0 +1,87 @@
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  margin-block: 1.5rem;
+}
+.filtros label {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+.filtros input,
+.filtros select {
+  min-width: 0;
+  max-width: 100%;
+  background: #102023;
+  color: #f3f7ed;
+  border: 1px solid #78928a;
+  padding: 0.65rem;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  margin-block: 1rem;
+}
+.tarjeta {
+  background: #152729;
+  color: #f3f7ed;
+  border-radius: 0.9rem;
+  border: 2px solid transparent;
+  overflow: hidden;
+  max-width: 24rem;
+}
+.tarjeta[data-seleccionada="true"] {
+  border-color: #cdf182;
+}
+.retrato {
+  aspect-ratio: 1;
+  background-repeat: no-repeat;
+}
+.ficha {
+  padding: 1rem;
+}
+.ficha small {
+  color: #cdf182;
+}
+.ficha h2 {
+  margin: 0.5rem 0;
+  font-size: 1.4rem;
+}
+.ficha a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.ficha dl div {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.4rem 0;
+}
+.ficha dd {
+  margin: 0;
+  font-weight: 700;
+}
+.ficha button,
+.filtros button {
+  background: #cdf182;
+  color: #102023;
+  font: inherit;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+}
+.ficha button:disabled {
+  background: #b5bfbe;
+  cursor: not-allowed;
+}
+.filtros :focus-visible,
+.ficha :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}

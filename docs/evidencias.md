@@ -200,9 +200,19 @@ en los siguientes pasos.
 ## Módulo 4 · Arquitecturas de rendering
 
 Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+- apps/web/lib/catalogoServidor.ts — cargarCatalogoServidor.
+- apps/web/app/catalogo/page.tsx — Catalogo y ListaHeroes.
+- apps/web/components/FiltrosCatalogo.tsx — FiltrosCatalogo.
+- apps/web/components/TarjetaHeroe.tsx — TarjetaHeroe.
+Prueba o captura: Ejecuté npm run build correctamente, sin errores de TypeScript.
+La compilación identificó /catalogo como ruta dinámica (ƒ).
+El catálogo muestra los 18 héroes con sus retratos y estadísticas.
+Qué aprendí: Aprendí a combinar SSR, componentes de servidor (RSC)
+y componentes cliente. Utilicé fetch con no-store para
+consultar la API docente, Zod para validar los datos
+y componentes cliente para gestionar filtros e interacciones.
+Pendiente: Documentar la comprobación del HTML inicial, implementar
+la página informativa SSG y completar el planificador CSR.
 
 ## Módulo 5 · Servicios web
 
