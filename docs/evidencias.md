@@ -237,16 +237,40 @@ guardado real de equipos cuando implemente la autenticación.
 ## Módulo 5 · REST API
 
 Archivo y símbolo:
+- apps/web/app/equipos/page.tsx
+— Equipos y Gestion.
 Prueba o captura:
-Qué aprendí:
-Pendiente:
+Creé un equipo desde la sección Mis equipos, cerré sesión
+y volví a ingresar. Comprobé que el equipo permanecía
+guardado y se recuperaba correctamente desde la API.
+Ejecuté npm run build sin errores.
+Qué aprendí: Aprendí a consumir una API REST utilizando GET, POST,
+PUT, PATCH y DELETE. También aprendí a enviar datos
+en formato JSON, utilizar Bearer tokens y manejar
+respuestas HTTP y errores del servidor.
+Pendiente: Comprobar la edición y eliminación de equipos,
+las asignaciones y los casos negativos de autorización.
 
 ## Módulo 5 · Autenticación y autorización
 
 Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+- apps/web/lib/autenticacion.ts — registrarUsuario,
+  iniciarSesion, obtenerUsuarioActual y cerrarSesion.
+- apps/web/context/sesion.tsx — SesionProveedor y useSesion.
+- apps/web/app/ingresar/page.tsx — Ingresar.
+- apps/web/components/Cabecera.tsx — Cabecera.
+Prueba o captura: Registré una cuenta de operador, inicié sesión y comprobé
+que aparecía mi usuario en la cabecera. Accedí a Mis equipos,
+guardé un equipo, cerré sesión y volví a ingresar.
+También comprobé el error HTTP 400 al registrar
+un alias con caracteres no permitidos.
+Qué aprendí: Aprendí a implementar autenticación mediante tokens,
+compartir la sesión utilizando Context y controlar
+el acceso a funcionalidades según el rol del usuario.
+Comprendí la diferencia entre autenticación y autorización
+y la importancia de mantener el token en memoria.
+Pendiente: Comprobar la revocación del token después del logout,
+el error 403 y los permisos de la cuenta coordinadora.
 
 ## Módulo 5 · Formularios complejos
 

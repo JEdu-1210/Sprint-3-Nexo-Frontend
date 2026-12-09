@@ -1,3 +1,4 @@
+import { privada } from "./privada";
 import { API_NEXO } from "./config";
 
 const API = API_NEXO.replace(/\/$/, "");
@@ -32,13 +33,17 @@ export async function obtenerHeroe(id: number) {
 
 export async function crearEquipo(token: string, datos: unknown) {
   return procesarRespuesta(
-    await fetch(`${API}/equipos`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
+    await privada(
+      `${API}/equipos`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(datos),
       },
-      body: JSON.stringify(datos),
-    }),
+      token,
+    ),
   );
 }
