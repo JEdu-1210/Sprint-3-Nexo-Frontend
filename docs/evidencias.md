@@ -39,10 +39,16 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Spread y rest
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente: 
+Archivo y símbolo: packages/dominio/reclutar.ts,
+funciones reclutar y sumarCreditos, integradas en App.tsx.
+Prueba o captura: Ejecuté node tests/e2e/reclutar.test.ts
+y obtuve "Pruebas de inmutabilidad y suma superadas".
+La suma de 20 + 30 + 40 devolvió 90.
+Qué aprendí: Utilicé spread para agregar héroes sin
+modificar el arreglo original y rest para recibir
+una cantidad variable de costes. Utilicé Object.freeze
+para detectar modificaciones accidentales.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · JavaScript moderno
 

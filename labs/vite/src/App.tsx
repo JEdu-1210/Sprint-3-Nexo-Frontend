@@ -8,6 +8,8 @@ import {
 } from "../../../packages/dominio/estado";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { reclutar, sumarCreditos } from "../../../packages/dominio/reclutar";
+
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
@@ -74,12 +76,12 @@ export function App() {
 
   const heroesVisibles =
     carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
-  function reclutar(heroe: Heroe) {
-    const existe = equipo.some((integrante) => integrante.id === heroe.id);
+  function manejarReclutamiento(heroe: Heroe) {
+    const nuevoEquipo = reclutar(equipo, heroe);
 
-    if (existe || equipo.length >= 4) return;
+    if (nuevoEquipo === equipo) return;
 
-    setEquipo([...equipo, heroe]);
+    setEquipo(nuevoEquipo);
     setSeleccionado(heroe);
   }
 
@@ -88,7 +90,7 @@ export function App() {
   }
 
   const resumen = resumirEquipo(equipo);
-
+  const costeTotal = sumarCreditos(...equipo.map((heroe) => heroe.coste));
   return (
     <main>
       <header>
@@ -99,7 +101,7 @@ export function App() {
       <section>
         <h2>Mi equipo ({equipo.length}/4)</h2>
 
-        <p>Coste total: {resumen.coste} créditos</p>
+        <p>Coste total: {costeTotal} créditos</p>
         <p>Potencia: {resumen.potencia}</p>
         <p>Roles: {resumen.roles.join(", ") || "Sin roles"}</p>
 
@@ -146,7 +148,7 @@ export function App() {
               <TarjetaHeroe
                 key={heroe.id}
                 heroe={heroe}
-                onReclutar={reclutar}
+                onReclutar={manejarReclutamiento}
               />
             ))}
           </div>
