@@ -10,7 +10,6 @@ import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar, sumarCreditos } from "../../../packages/dominio/reclutar";
 
-
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
     estado: "cargando",
@@ -19,6 +18,7 @@ export function App() {
   const [intento, setIntento] = useState(0);
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
   const [equipo, setEquipo] = useState<Heroe[]>([]);
+  const [etiqueta, setEtiqueta] = useState("");
   useEffect(() => {
     const controller = new AbortController();
     const base =
@@ -91,6 +91,20 @@ export function App() {
 
   const resumen = resumirEquipo(equipo);
   const costeTotal = sumarCreditos(...equipo.map((heroe) => heroe.coste));
+
+  async function mostrarMision() {
+    try {
+      const { etiquetaMision } =
+        await import("../../../packages/dominio/etiqueta");
+
+      const { nombre, presupuesto } = etiquetaMision();
+
+      setEtiqueta(`${nombre} / ${presupuesto} créditos`);
+    } catch {
+      setEtiqueta("Error al cargar la misión");
+    }
+  }
+
   return (
     <main>
       <header>
@@ -98,6 +112,11 @@ export function App() {
         <h1>NEXO · Central de héroes</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
+      <section>
+        <button onClick={mostrarMision}>Ver misión</button>
+
+        {etiqueta && <p role="status">{etiqueta}</p>}
+      </section>
       <section>
         <h2>Mi equipo ({equipo.length}/4)</h2>
 

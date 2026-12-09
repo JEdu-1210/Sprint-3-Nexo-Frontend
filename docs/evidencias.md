@@ -52,10 +52,18 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · JavaScript moderno
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/etiqueta.ts,
+función etiquetaMision, integrada en App.tsx mediante
+mostrarMision.
+Prueba o captura: La plataforma aprobó los tres casos.
+Al pulsar Ver misión, la interfaz mostró
+"Sin misión / 100 créditos".
+Qué aprendí: Utilicé optional chaining para acceder a
+propiedades opcionales, nullish coalescing para conservar
+valores como 0 y cadenas vacías, destructuring para
+extraer propiedades e importación dinámica para cargar
+el módulo al pulsar el botón
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
