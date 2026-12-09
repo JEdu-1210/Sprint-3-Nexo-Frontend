@@ -287,11 +287,11 @@ Qué aprendí:el JSON de la API se debe validar antes de tratarlo como un `Equip
 Pendiente: Commit
 
 ## Módulo 5 · GraphQL
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: consultar una misión mediante GraphQL y asignar un equipo usando la sesión.
+Archivo y símbolo: `apps/web/lib/consultas.ts` — `consultarMision`, `asignarEquipo`; `apps/web/components/DetalleMision.tsx` — `DetalleMision`; `apps/web/app/equipos/page.tsx` — formulario de asignación.
+Prueba o captura:  el detalle muestra «Apagón en el puerto», el lugar, presupuesto, potencia, roles y héroes compatibles. Después de asignar, aparece «Equipo alfa · Misión 1» en la lista. ![alt text](image-1.png) ![alt text](image-2.png)
+Qué aprendí: las consultas GraphQL leen datos y las mutaciones los modifican. La mutación envía el token y sus errores deben mostrarse en la interfaz.
+Pendiente: Commits
 
 ## Módulo 4 · Reactividad y signals
 
