@@ -67,10 +67,17 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 3 · Funciones síncronas y asíncronas
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/cargar.ts,
+función cargarJSON, integrada en App.tsx.
+Prueba o captura: Ejecuté npm run typecheck sin errores.
+Al pulsar repetidamente Recargar catálogo, comprobé
+en Network peticiones con estado (canceled) y otras
+con estado 200.
+Qué aprendí: Utilicé async/await para consumir la API,
+Promise.all para realizar operaciones concurrentes y
+AbortController para cancelar peticiones pendientes.
+Implementé el manejo de errores y el reintento.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 4 · Hooks desde cero
 

@@ -1,14 +1,11 @@
 import { useEffect, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
-import {
-  esObjeto,
-  esquemaCatalogo,
-  type EstadoCarga,
-} from "../../../packages/dominio/estado";
+import type { EstadoCarga } from "../../../packages/dominio/estado";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar, sumarCreditos } from "../../../packages/dominio/reclutar";
+import { cargarJSON } from "../../../packages/dominio/cargar";
 
 export function App() {
   const [carga, setCarga] = useState<EstadoCarga<Heroe[]>>({
@@ -29,15 +26,10 @@ export function App() {
       setCarga({ estado: "cargando" });
 
       try {
-        const respuesta = await fetch(`${base}/catalogo`, {
-          signal: controller.signal,
-        });
-
-        if (!respuesta.ok) {
-          throw new Error("No pudimos cargar los héroes.");
-        }
-
-        const json: unknown = await respuesta.json();
+        const [json, { esObjeto, esquemaCatalogo }] = await Promise.all([
+          cargarJSON<unknown>(`${base}/catalogo`, controller.signal),
+          import("../../../packages/dominio/estado"),
+        ]);
 
         if (!esObjeto(json) || !("heroes" in json)) {
           throw new Error(
@@ -112,6 +104,9 @@ export function App() {
         <h1>NEXO · Central de héroes</h1>
         <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
       </header>
+      <button onClick={() => setIntento((n) => n + 1)}>
+        Recargar catálogo
+      </button>
       <section>
         <button onClick={mostrarMision}>Ver misión</button>
 
