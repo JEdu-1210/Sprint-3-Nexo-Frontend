@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCatalogo } from "./useCatalogo";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { TarjetaHeroe } from "./TarjetaHeroe";
@@ -6,7 +6,7 @@ import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { sumarCreditos } from "../../../packages/dominio/reclutar";
 import { useEquipo } from "./EquipoContext";
-
+import { serializarFiltros } from "../../../packages/dominio/filtros";
 export function App() {
   const [visible, setVisible] = useState(true);
 
@@ -22,10 +22,27 @@ export function App() {
 }
 
 function Catalogo() {
-  const [busqueda, setBusqueda] = useState("");
+  const [busqueda, setBusqueda] = useState(
+    () => new URLSearchParams(window.location.search).get("nombre") ?? "",
+  );
+
+  const [rol, setRol] = useState(
+    () => new URLSearchParams(window.location.search).get("rol") ?? "",
+  );
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
   const { ids, dispatch } = useEquipo();
   const [etiqueta, setEtiqueta] = useState("");
+  useEffect(() => {
+    const filtros = serializarFiltros(busqueda, rol);
+    const url = new URL(window.location.href);
+    const parametros = new URLSearchParams(filtros);
+
+    parametros.forEach((valor, clave) => {
+      url.searchParams.set(clave, valor);
+    });
+
+    window.history.replaceState(window.history.state, "", url);
+  }, [busqueda, rol]);
   const base =
     import.meta.env.VITE_API_URL ||
     "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
@@ -37,8 +54,11 @@ function Catalogo() {
     .map((id) => heroes.find((heroe) => heroe.id === id))
     .filter((heroe): heroe is Heroe => heroe !== undefined);
 
-  const heroesVisibles =
-    carga.estado === "listo" ? filtrarHeroes(carga.datos, busqueda) : [];
+  const heroesVisibles = filtrarHeroes(heroes, busqueda).filter(
+    (heroe) => rol === "" || heroe.rol === rol,
+  );
+
+  const rolesDisponibles = [...new Set(heroes.map((heroe) => heroe.rol))];
   function manejarReclutamiento(heroe: Heroe) {
     if (ids.includes(heroe.id) || ids.length >= 4) return;
 
@@ -115,15 +135,59 @@ function Catalogo() {
         </div>
       ) : (
         <>
-          <label>
-            Buscar héroe por nombre
-            <input
-              type="search"
-              value={busqueda}
-              onChange={(evento) => setBusqueda(evento.target.value)}
-              placeholder="Ej. Bruma"
-            />
-          </label>
+          <form
+            onSubmit={(evento) => {
+              evento.preventDefault();
+
+              const datos = new FormData(evento.currentTarget);
+
+              const nombre = String(datos.get("nombre") ?? "");
+              const rolElegido = String(datos.get("rol") ?? "");
+
+              setBusqueda(nombre.trim());
+              setRol(rolElegido);
+            }}
+          >
+            <label>
+              Buscar héroe por nombre
+              <input
+                type="search"
+                name="nombre"
+                value={busqueda}
+                onChange={(evento) => setBusqueda(evento.target.value)}
+                placeholder="Ej. Bruma"
+              />
+            </label>
+
+            <label>
+              Filtrar por rol
+              <select
+                name="rol"
+                value={rol}
+                onChange={(evento) => setRol(evento.target.value)}
+              >
+                <option value="">Todos los roles</option>
+
+                {rolesDisponibles.map((rolDisponible) => (
+                  <option key={rolDisponible} value={rolDisponible}>
+                    {rolDisponible}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <button type="submit">Aplicar filtros</button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setBusqueda("");
+                setRol("");
+              }}
+            >
+              Limpiar filtros
+            </button>
+          </form>
 
           <h2>
             {heroesVisibles.length}{" "}

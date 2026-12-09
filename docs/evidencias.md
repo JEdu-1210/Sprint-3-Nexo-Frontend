@@ -110,10 +110,17 @@ recargar cuando se integre la API v2.
 
 ## Módulo 5 · Formatos de intercambio
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/filtros.ts,
+función serializarFiltros, integrada en App.tsx.
+Prueba o captura: Las pruebas de la plataforma fueron
+aprobadas. Implementé un formulario de búsqueda por
+nombre y rol con opciones para aplicar y limpiar filtros.
+Qué aprendí: Utilicé JSON para recibir datos de la API
+y Zod para validar su estructura. Utilicé URLSearchParams
+para codificar filtros compartibles y FormData para
+recoger los valores del formulario. Los parámetros de
+la URL se reciben como texto y requieren validación.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 4 · Componentes UI modernos
 
