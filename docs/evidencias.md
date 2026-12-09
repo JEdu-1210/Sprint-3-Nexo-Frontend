@@ -281,11 +281,10 @@ Qué aprendí: Zod valida los datos antes de enviarlos y muestra errores junto a
 Pendiente: Commit de los avances
 
 ## Módulo 5 · APIs type-safe
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: `apps/web/lib/respuestaEquipo.ts` — `esEquipo`, `interpretarEquipo`; `apps/web/lib/operaciones.ts` — `crearEquipo`.
+Prueba o captura: guardar el resultado de «Comprobar mi código» con las pruebas de respuestas válidas e inválidas. En VS Code, `npm run build` terminó correctamente y TypeScript no reportó errores. Guarda las capturas en `docs/evidencias/`.
+Qué aprendí:el JSON de la API se debe validar antes de tratarlo como un `Equipo`. Si no cumple el formato, `interpretarEquipo` devuelve «Respuesta inválida».
+Pendiente: Commit
 
 ## Módulo 5 · GraphQL
 

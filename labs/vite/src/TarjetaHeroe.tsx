@@ -31,6 +31,7 @@ export function TarjetaHeroe({ heroe, onReclutar }: Props) {
       <div className="ficha">
         <small>{heroe.rol}</small>
         <h3>{heroe.nombre}</h3>
+        <p>{heroe.id}</p>
         <p>{heroe.coste} créditos</p>
         {Object.entries(estadisticas).map(([nombre, valor]) => (
           <p key={nombre}>
