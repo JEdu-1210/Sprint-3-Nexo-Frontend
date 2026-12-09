@@ -18,13 +18,15 @@ export const esquemaCatalogo = z.object({
       fuerza: z.number(),
       inteligencia: z.number(),
       velocidad: z.number(),
-      arte: z.object({
-        retrato: z.string(),
-        columna: z.number(),
-        fila: z.number(),
-        columnas: z.number(),
-        filas: z.number(),
-      }).optional(),
-    })
+      arte: z
+        .object({
+          retrato: z.string(),
+          columna: z.number(),
+          fila: z.number(),
+          columnas: z.number(),
+          filas: z.number(),
+        })
+        .optional(),
+    }),
   ),
 });
