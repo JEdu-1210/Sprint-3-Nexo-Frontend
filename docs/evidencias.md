@@ -179,9 +179,23 @@ de los componentes mediante pruebas automatizadas.
 ## Módulo 4 · Meta-frameworks
 
 Archivo y símbolo:
+- apps/web/components/EnlaceHeroe.tsx — rutaHeroe y EnlaceHeroe.
+- apps/web/app/catalogo/page.tsx — Catalogo.
+- apps/web/app/heroes/[id]/page.tsx — ExpedienteHeroe.
+- apps/web/app/loading.tsx — Loading.
+- apps/web/app/error.tsx — Error.
+- apps/web/app/heroes/[id]/not-found.tsx — HeroeNoEncontrado.
 Prueba o captura:
-Qué aprendí:
-Pendiente:
+Ejecuté npm run build correctamente, sin errores de TypeScript.
+Comprobé la navegación desde el catálogo hasta /heroes/1.
+Qué aprendí:Aprendí a implementar rutas dinámicas, validar identificadores
+y manejar páginas de error. Elegí Next.js frente a React con
+Vite porque permite utilizar rutas mediante carpetas, layouts
+compartidos y renderizado en servidor.
+
+Pendiente: Comprobar la recarga directa y las rutas inválidas.
+Integrar los datos reales de los héroes mediante la API v2
+en los siguientes pasos.
 
 ## Módulo 4 · Arquitecturas de rendering
 
