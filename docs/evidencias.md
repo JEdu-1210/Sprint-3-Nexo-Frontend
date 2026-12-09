@@ -124,10 +124,17 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 4 · Componentes UI modernos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: labs/vite/src/EstadoCatalogo.tsx,
+componente EstadoCatalogo integrado en App.tsx.
+Prueba o captura: Visualicé los 18 héroes en formato
+de lista y seleccioné a Raíz, actualizando su nombre
+en la interfaz.
+Qué aprendí: Utilicé renderizado condicional para
+representar los estados de carga, error, vacío y lista.
+Implementé props, callbacks y atributos de accesibilidad
+como role="status" y role="alert".
+Pendiente: Completar el sistema de diseño y verificar
+la adaptación a diferentes tamaños de pantalla.
 
 ## Módulo 3 · Tooling y flujo de desarrollo
 

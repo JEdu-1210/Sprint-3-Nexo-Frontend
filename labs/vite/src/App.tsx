@@ -7,6 +7,7 @@ import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { sumarCreditos } from "../../../packages/dominio/reclutar";
 import { useEquipo } from "./EquipoContext";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
+import { EstadoCatalogo } from "./EstadoCatalogo";
 export function App() {
   const [visible, setVisible] = useState(true);
 
@@ -25,6 +26,7 @@ function Catalogo() {
   const [busqueda, setBusqueda] = useState(
     () => new URLSearchParams(window.location.search).get("nombre") ?? "",
   );
+  const [vistaLista, setVistaLista] = useState(false);
 
   const [rol, setRol] = useState(
     () => new URLSearchParams(window.location.search).get("rol") ?? "",
@@ -94,6 +96,13 @@ function Catalogo() {
       setEtiqueta("Error al cargar la misión");
     }
   }
+  function seleccionarHeroe(id: number) {
+    const heroe = heroes.find((heroe) => heroe.id === id);
+
+    if (heroe) {
+      setSeleccionado(heroe);
+    }
+  }
 
   return (
     <main>
@@ -126,13 +135,14 @@ function Catalogo() {
           </div>
         ))}
       </section>
-      {carga.estado === "cargando" ? (
-        <p role="status">Buscando héroes…</p>
-      ) : carga.estado === "error" ? (
-        <div role="alert">
-          <p>{carga.mensaje}</p>
-          <button onClick={reintentar}>Reintentar</button>
-        </div>
+      {carga.estado !== "listo" ? (
+        <EstadoCatalogo
+          estado={carga.estado}
+          heroes={[]}
+          error={carga.estado === "error" ? carga.mensaje : undefined}
+          onReintentar={reintentar}
+          onSeleccionar={seleccionarHeroe}
+        />
       ) : (
         <>
           <form
@@ -201,15 +211,28 @@ function Catalogo() {
               : "Elige un héroe del catálogo."}
           </p>
 
-          <div className="catalogo">
-            {heroesVisibles.map((heroe) => (
-              <TarjetaHeroe
-                key={heroe.id}
-                heroe={heroe}
-                onReclutar={manejarReclutamiento}
-              />
-            ))}
-          </div>
+          <button type="button" onClick={() => setVistaLista(!vistaLista)}>
+            {vistaLista ? "Ver tarjetas" : "Ver lista"}
+          </button>
+
+          {vistaLista || heroesVisibles.length === 0 ? (
+            <EstadoCatalogo
+              estado="listo"
+              heroes={heroesVisibles}
+              onReintentar={reintentar}
+              onSeleccionar={seleccionarHeroe}
+            />
+          ) : (
+            <div className="catalogo">
+              {heroesVisibles.map((heroe) => (
+                <TarjetaHeroe
+                  key={heroe.id}
+                  heroe={heroe}
+                  onReclutar={manejarReclutamiento}
+                />
+              ))}
+            </div>
+          )}
         </>
       )}
     </main>
