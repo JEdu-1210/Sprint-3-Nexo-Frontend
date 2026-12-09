@@ -81,17 +81,32 @@ Pendiente: Registrar el identificador del commit.
 
 ## Módulo 4 · Hooks desde cero
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: labs/vite/src/useCatalogo.ts,
+EquipoContext.tsx, App.tsx y main.tsx.
+Prueba o captura: Al ocultar el catálogo durante una
+petición pendiente, comprobé en Network que la solicitud
+aparecía como (canceled).
+Qué aprendí: Utilicé useState para estados locales,
+useEffect para cargar datos y limpiar peticiones,
+useReducer para gestionar las acciones del equipo
+y Context para compartir su estado. Creé el hook
+useCatalogo para reutilizar la lógica de carga.
+Pendiente: Registrar el identificador del commit.
 
 ## Módulo 5 · Gestión de estado global
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/equipoReducer.ts,
+labs/vite/src/EquipoContext.tsx y App.tsx.
+Prueba o captura: Las pruebas de la plataforma fueron
+aprobadas y npm run typecheck terminó sin errores.
+El botón Vaciar equipo aparece deshabilitado cuando
+el equipo está vacío.
+Qué aprendí: Utilicé Context y useReducer para gestionar
+el equipo globalmente mediante las acciones añadir,
+retirar y vaciar. Almacené los identificadores y utilicé
+map y find para recuperar los datos de cada héroe.
+Pendiente: Comprobar la persistencia al guardar y
+recargar cuando se integre la API v2.
 
 ## Módulo 5 · Formatos de intercambio
 
