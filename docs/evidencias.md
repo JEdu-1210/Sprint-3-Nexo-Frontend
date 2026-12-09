@@ -217,9 +217,22 @@ la página informativa SSG y completar el planificador CSR.
 ## Módulo 5 · Servicios web
 
 Archivo y símbolo:
+- apps/web/lib/servicios.ts — obtenerHeroes, obtenerHeroe y crearEquipo.
+- apps/web/app/catalogo/page.tsx — ListaHeroes.
+- apps/web/app/heroes/[id]/page.tsx — ExpedienteHeroe.
+- apps/web/components/GuardarEquipo.tsx — GuardarEquipo.
 Prueba o captura:
+Aprobé las tres pruebas de la plataforma.
+Ejecuté npm run build correctamente y comprobé
+el expediente de Voltaria en /heroes/1, mostrando
+su retrato, rol, coste y estadísticas.
 Qué aprendí:
-Pendiente:
+Aprendí a consumir servicios web mediante GET y POST,
+enviar datos en formato JSON, utilizar autenticación
+Bearer y controlar errores HTTP conservando los
+mensajes proporcionados por la API.
+Pendiente: Verificar localmente la paginación y comprobar el
+guardado real de equipos cuando implemente la autenticación.
 
 ## Módulo 5 · REST API
 

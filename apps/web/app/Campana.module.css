@@ -1,0 +1,95 @@
+.campana {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+.portada {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(21rem, 38vw, 32rem);
+  overflow: hidden;
+  border-radius: 1rem;
+  color: white;
+  background: #0b1a1b;
+}
+.portada > div {
+  position: relative;
+  width: 100%;
+  padding: clamp(1.2rem, 4vw, 3rem);
+  background: linear-gradient(transparent, #071314ed 35%);
+  padding-top: 5rem;
+}
+.portada h1 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  max-width: 19ch;
+  line-height: 1.05;
+  margin: 0.6rem 0;
+  text-wrap: balance;
+}
+.portada p {
+  max-width: 57ch;
+  line-height: 1.5;
+  margin: 0;
+}
+.portada p:first-child {
+  color: #d4fa91;
+  font-weight: 700;
+  text-shadow: 0 1px 4px #000;
+}
+.campana .boton {
+  display: inline-block;
+  border-radius: 0.5rem;
+  background: #cdf182;
+  color: #102023;
+  padding: 0.9rem 1.2rem;
+  margin: 1rem 0;
+  text-decoration: none;
+  font-weight: 700;
+}
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem;
+  border-radius: 0.9rem;
+  color: #eff6ed;
+  background: #142729;
+  border: 1px solid #355050;
+}
+.tarjeta h3 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+.tarjeta p {
+  line-height: 1.5;
+}
+.tarjeta dl {
+  margin: 0;
+}
+.tarjeta dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid #405555;
+}
+.tarjeta dd {
+  margin: 0;
+  font-weight: 700;
+}
+.tarjeta a {
+  margin-top: auto;
+  color: #cdf182;
+  padding: 0.65rem 0;
+  font-weight: 700;
+}
+.campana a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}

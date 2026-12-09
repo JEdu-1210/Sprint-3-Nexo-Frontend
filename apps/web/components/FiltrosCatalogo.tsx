@@ -9,7 +9,13 @@ import { useEquipo } from "../context/equipo";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import estilos from "./Catalogo.module.css";
 
-export function FiltrosCatalogo({ heroes }: { heroes: Heroe[] }) {
+export function FiltrosCatalogo({
+  heroes,
+  porPagina,
+}: {
+  heroes: Heroe[];
+  porPagina?: number;
+}) {
   const parametros = useSearchParams();
   const { ids } = useEquipo();
   const nombre = parametros.get("nombre") ?? "";
@@ -19,6 +25,19 @@ export function FiltrosCatalogo({ heroes }: { heroes: Heroe[] }) {
   const visibles = filtrarHeroes(heroes, nombre).filter(
     (heroe) => !rol || heroe.rol === rol,
   );
+
+  const cantidad = porPagina ?? Math.max(1, heroes.length);
+  const paginas = Math.max(1, Math.ceil(visibles.length / cantidad));
+  const pedida = Number(parametros.get("pagina"));
+  const pagina =
+    Number.isSafeInteger(pedida) && pedida > 0 ? Math.min(pedida, paginas) : 1;
+  const inicio = (pagina - 1) * cantidad;
+  const actuales = visibles.slice(inicio, inicio + cantidad);
+  function ir(destino: number) {
+    const consulta = new URLSearchParams(parametros.toString());
+    consulta.set("pagina", String(destino));
+    window.history.pushState(null, "", "?" + consulta.toString());
+  }
 
   function aplicar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -86,7 +105,7 @@ export function FiltrosCatalogo({ heroes }: { heroes: Heroe[] }) {
         </p>
       ) : (
         <div className={estilos.lista}>
-          {visibles.map((heroe) => (
+          {actuales.map((heroe) => (
             <TarjetaHeroe
               key={heroe.id}
               heroe={heroe}
@@ -94,6 +113,27 @@ export function FiltrosCatalogo({ heroes }: { heroes: Heroe[] }) {
             />
           ))}
         </div>
+      )}
+      {paginas > 1 && (
+        <nav aria-label="Páginas del catálogo" className={estilos.filtros}>
+          <button
+            type="button"
+            disabled={pagina === 1}
+            onClick={() => ir(pagina - 1)}
+          >
+            Anterior
+          </button>
+          <span aria-live="polite">
+            Página {pagina} de {paginas}
+          </span>
+          <button
+            type="button"
+            disabled={pagina === paginas}
+            onClick={() => ir(pagina + 1)}
+          >
+            Siguiente
+          </button>
+        </nav>
       )}
     </section>
   );

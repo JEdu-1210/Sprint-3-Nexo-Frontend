@@ -1,7 +1,8 @@
+
 export default function Loading() {
   return (
-    <main>
-      <p role="status">Cargando información de NEXO...</p>
-    </main>
+    <p className="pagina" role="status">
+      Cargando NEXO…
+    </p>
   );
 }

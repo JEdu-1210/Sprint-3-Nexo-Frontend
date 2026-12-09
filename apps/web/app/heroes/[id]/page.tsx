@@ -1,29 +1,32 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Pendiente } from "../../../components/Pendiente";
+import { esquemaCatalogo } from "../../../../../packages/dominio/estado";
+import { TarjetaHeroe } from "../../../components/TarjetaHeroe";
+import { obtenerHeroe } from "../../../lib/servicios";
 
-type Props = {
+export default async function ExpedienteHeroe({
+  params,
+}: {
   params: Promise<{ id: string }>;
-};
-
-export default async function ExpedienteHeroe({ params }: Props) {
+}) {
   const { id } = await params;
-  const idHeroe = Number(id);
-
-  if (!/^\d+$/.test(id) || !Number.isSafeInteger(idHeroe) || idHeroe <= 0) {
+  const numero = Number(id);
+  if (!/^\d+$/.test(id) || !Number.isSafeInteger(numero) || numero < 1)
     notFound();
+  let datos: unknown;
+  try {
+    datos = await obtenerHeroe(numero);
+  } catch (error) {
+    if (error instanceof Error && "status" in error && error.status === 404)
+      notFound();
+    throw error;
   }
-
+  const heroe = esquemaCatalogo.shape.heroes.element.parse(datos);
   return (
     <main className="pagina">
       <Link href="/catalogo">← Volver al catálogo</Link>
-
-      <h1>Expediente {idHeroe}</h1>
-
-      <Pendiente pasos={[17, 5]} titulo="Datos del héroe">
-        Consultar obtenerHeroe y mostrar retrato, rol, coste
-        y estadísticas del héroe.
-      </Pendiente>
+      <h1>Expediente de {heroe.nombre}</h1>
+      <TarjetaHeroe heroe={heroe} />
     </main>
   );
 }
