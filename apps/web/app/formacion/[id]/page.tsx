@@ -50,7 +50,7 @@ export default async function Formacion({
         <FiltrosCatalogo heroes={heroes} />
         <div>
           <PanelEquipo heroes={heroes} mision={mision} />
-          <GuardarEquipo />
+          <GuardarEquipo heroes={heroes} mision={mision} />
         </div>
       </div>
     </main>

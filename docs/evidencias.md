@@ -274,10 +274,11 @@ el error 403 y los permisos de la cuenta coordinadora.
 
 ## Módulo 5 · Formularios complejos
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: validar el nombre y los integrantes, y guardar el equipo con una sesión activa.
+- Archivo y símbolo: `apps/web/lib/formulario.ts` — `equipoSchema`, `leerFormulario`; `apps/web/components/GuardarEquipo.tsx` — `GuardarEquipo`.
+Prueba o captura: en `/formacion/1`, probé un nombre de menos de 3 caracteres y apareció el error. Luego inicié sesión, completé el formulario y guardé el equipo. `npm run build` terminó correctamente.
+Qué aprendí: Zod valida los datos antes de enviarlos y muestra errores junto al campo correspondiente.
+Pendiente: Commit de los avances
 
 ## Módulo 5 · APIs type-safe
 
