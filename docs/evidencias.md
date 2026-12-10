@@ -352,3 +352,9 @@ Pendiente: Promover la versión a producción, registrar su URL de producción y
 - Archivo y símbolo: packages/estilos/primitivos.css · :root.
 - Prueba o captura: La plataforma aprobó los 20 tokens. Inspeccioné un botón de la referencia y su color coincide con --nexo-lima-300, #c9ee85.
 - Qué aprendí: Los tokens primitivos guardan valores como colores y familias tipográficas. Los componentes usarán los nombres semánticos del paso 31.
+
+- ## Paso 31 — Tokens semánticos y tema de formación
+  - Archivo y símbolos: `packages/estilos/semanticos.css` — `:root`, `.tema-formacion`.
+  - Prueba: código aprobado por el comprobador del paso 31.
+  - Aprendizaje: los tokens semánticos apuntan a los colores primitivos. Así, `.tema-formacion` cambia el acento, el hover y el foco a dorado sin duplicar estilos.
+  - Pendiente: integrar estos tokens en los componentes de la aplicación.
