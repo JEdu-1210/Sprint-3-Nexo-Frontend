@@ -1,76 +1,201 @@
 .panel {
-  border: 1px solid var(--color-borde);
-  border-radius: 1rem;
-  padding: 1rem;
-  	color: var(--color-texto);
-  	background: var(--color-superficie);
+  padding: var(--espacio-5);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-lg);
+  background: linear-gradient(var(--color-superficie-elevada), var(--color-superficie));
+  color: var(--color-texto);
   overflow-wrap: anywhere;
-  margin-bottom: 1rem;
+  font-size: var(--texto-sm);
 }
+
+.panel p,
 .panel h2,
-.panel h3 {
-  margin: 1rem 0 0.5rem;
+.panel h3,
+.panel dl,
+.panel dd {
+  margin: 0;
 }
+
+.panel h2 {
+  margin-top: var(--espacio-5);
+  font-size: var(--texto-lg);
+}
+
+.encabezado,
+.formacion,
+.mediciones p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.estado {
+  padding: var(--espacio-1) var(--espacio-2);
+  border-radius: var(--radio-pildora);
+  background: color-mix(in srgb, var(--color-acento) 14%, var(--color-superficie));
+  color: var(--color-acento);
+}
+
+.panel .descripcion,
+.requisitos,
+.datos,
+.roles {
+  color: var(--color-texto-suave);
+}
+
+.panel .descripcion,
+.requisitos {
+  margin-top: var(--espacio-3);
+}
+
+.requisitos summary {
+  color: var(--color-acento);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ficha {
+  margin-top: var(--espacio-3);
+  padding: var(--espacio-3);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie-activa);
+}
+
+.ficha p + p {
+  margin-top: var(--espacio-2);
+}
+
+.panel .datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-5);
+  padding-block: var(--espacio-4);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.datos dd {
+  color: var(--color-texto);
+  font-weight: 700;
+}
+
+.formacion {
+  margin-top: var(--espacio-4);
+}
+
+.formacion h3 {
+  font-size: var(--texto-base);
+}
+
+.formacion h3 span {
+  margin-inline-start: var(--espacio-1);
+  color: var(--color-acento);
+}
+
 .puestos {
+  margin: var(--espacio-2) 0 var(--espacio-4);
   padding: 0;
   list-style: none;
 }
-.puestos li,
-.panel dl div {
+
+.puestos li {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  	border-bottom: 1px solid var(--color-borde);
-  min-height: 3.8rem;
-  padding: 0.55rem 0;
+  gap: var(--espacio-2);
+  min-height: var(--espacio-8);
+  padding-block: var(--espacio-2);
+  border-bottom: 1px solid var(--color-borde);
 }
+
 .numero {
+  display: grid;
+  width: var(--espacio-6);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
   color: var(--color-acento);
-  font-weight: bold;
+  font-weight: 700;
 }
+
 .puestos small {
   display: block;
-  	color: var(--color-texto-suave)
+  color: var(--color-texto-suave);
 }
+
 .panel button {
-  	background: var(--color-superficie-activa);
-  	color: var(--color-texto);
-  border: 1px solid var(--color-borde-fuerte);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-acento);
+  font: inherit;
+  text-decoration: underline;
   cursor: pointer;
-  padding: 0.55rem 0.7rem;
-  border-radius: 0.5rem;
 }
+
 .panel button:disabled {
-  opacity: 0.6;
+  opacity: 0.65;
   cursor: default;
 }
-.panel button:focus-visible {
-  	outline: 2px solid var(--color-foco);
-  outline-offset: 3px;
-}
-.panel dl div {
-  min-height: 2rem;
-}
-.panel dd,
+
 .puestos button {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
-.panel dd {
-  font-weight: bold;
+
+.mediciones {
+  display: grid;
+  gap: var(--espacio-4);
+  padding-bottom: var(--espacio-4);
+  border-bottom: 1px solid var(--color-borde);
 }
+
+.mediciones strong {
+  font-size: var(--texto-lg);
+}
+
+.mediciones progress {
+  display: block;
+  width: 100%;
+  height: var(--espacio-2);
+  margin-top: var(--espacio-2);
+  accent-color: var(--color-acento);
+}
+
+.mediciones [data-excedido="true"] progress {
+  accent-color: var(--color-peligro);
+}
+
+.panel .roles,
 .aviso {
-  padding: 0.8rem;
-  background: var(--color-fondo-aviso);
-  color: var(--color-texto-aviso);
-  border-radius: 0.55rem;
-  line-height: 1.5;
+  margin-top: var(--espacio-3);
 }
+
+.aviso {
+  color: var(--color-texto-aviso, var(--color-texto));
+}
+
 .aviso ul {
   margin: 0;
-  padding-left: 1.15rem;
+  padding-inline-start: var(--espacio-4);
 }
+
 .aviso[data-valido="true"] {
-  	background: var(--color-fondo-exito);
-  color: var(--color-texto-exito);
+  color: var(--color-acento);
+}
+
+.pie {
+  display: grid;
+  gap: var(--espacio-3);
+  margin-top: var(--espacio-4);
+  padding-top: var(--espacio-4);
+  border-top: 1px solid var(--color-borde);
+}
+
+.pie a {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+  text-decoration: none;
 }

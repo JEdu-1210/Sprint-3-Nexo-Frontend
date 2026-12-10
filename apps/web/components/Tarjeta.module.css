@@ -50,3 +50,7 @@ margin: var(--espacio-1) 0 var(--espacio-4);
     transform: none;
   }
 }
+.nombre a,
+.nombre a:visited {
+  color: var(--color-texto);
+}

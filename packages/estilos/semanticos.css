@@ -17,6 +17,10 @@
 --color-texto-peligro: var(--nexo-coral-200);
 --fuente-texto: var(--nexo-fuente-texto);
 --fuente-titulo: var(--nexo-fuente-titulo);
+--color-fondo-aviso: color-mix(in srgb, var(--nexo-oro-300) 15%, var(--color-fondo-profundo));
+--color-texto-aviso: var(--nexo-oro-200);
+--color-fondo-exito: color-mix(in srgb, var(--nexo-lima-300) 15%, var(--color-fondo-profundo));
+--color-texto-exito: var(--nexo-lima-100);
 }
 
 .tema-formacion {

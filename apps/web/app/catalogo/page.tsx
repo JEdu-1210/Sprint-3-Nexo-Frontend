@@ -6,6 +6,7 @@ import type { Heroe } from "../../../../packages/dominio/tipos";
 import { CatalogoPublico } from "../../components/CatalogoPublico";
 import { obtenerHeroes } from "../../lib/servicios";
 import Loading from "./loading";
+import estilos from "./CatalogoPagina.module.css";
 
 const esquemaPagina = z.object({
   count: z.number().int().nonnegative(),
@@ -41,9 +42,11 @@ async function ListaHeroes() {
 
 export default function Catalogo() {
   return (
-    <main className="pagina">
-      <p className="kicker">Arsenal de héroes</p>
-      <h1>Catálogo</h1>
+    <main className={estilos.pagina}>
+      <header className={estilos.encabezado}>
+        <p className="kicker">Arsenal de héroes</p>
+        <h1>Catálogo</h1>
+      </header>
       <Suspense fallback={<Loading />}>
         <ListaHeroes />
       </Suspense>

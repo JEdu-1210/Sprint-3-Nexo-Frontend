@@ -385,3 +385,9 @@ Pendiente: Promover la versión a producción, registrar su URL de producción y
   - Prueba: `cd apps/web && npm run build` — compilación y TypeScript completados sin errores. Revisión visual de la página principal en `http://localhost:3000/`.
   - Qué aprendí: Next.js puede compartir los tokens de `packages/estilos` con Vite, y `next/font` proporciona las variables tipográficas.
   - Pendiente: revisar una página de formación y confirmar el acento dorado. 
+
+   ## Paso 36 — Componentes que solo usan tokens
+  - Archivos: `TarjetaHeroe.tsx`, `TarjetaHeroe.module.css`, `Acceso.module.css`, `Catalogo.module.css` y `PanelEquipo.module.css`, en `apps/web/components`.
+  - Prueba: el comprobador aprobó `TarjetaHeroe.module.css`. La búsqueda en los módulos CSS devolvió «Sin colores escritos a mano».
+  - Aprendizaje: la tarjeta usa `--color-acento` para el borde seleccionado y hereda el dorado dentro de `.tema-formacion`.
+  - Pendiente: adjuntar la captura comparativa y registrar el resultado de `npm run build`.
