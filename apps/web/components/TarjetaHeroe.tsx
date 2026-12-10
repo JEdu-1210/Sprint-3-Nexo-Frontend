@@ -4,7 +4,7 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import { useEquipo } from "../context/equipo";
 import { EnlaceHeroe } from "./EnlaceHeroe";
 import estilos from "./Catalogo.module.css";
-import styles from "./TarjetaHeroe.module.css";
+import styles from "./Tarjeta.module.css";
 
 type Props = { heroe: Heroe; seleccionada?: boolean };
 
