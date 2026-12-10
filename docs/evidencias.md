@@ -301,11 +301,11 @@ Qué aprendí: `computed` recalcula el saldo y la potencia a partir de señales.
 Pendiente: Commit
 
 ## Módulo 6 · WebAssembly
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: calcular potencia con WASM y JavaScript, comprobar que los resultados coincidan y tener un respaldo si falla la carga.
+Archivo y símbolo: `wasm/potencia.wat` — función exportada `media`; `labs/vite/src/potencia.ts` — `calcularPotencia`, `cargarMotor`; `labs/vite/src/PotenciaEquipo.tsx` — comparación y respaldo.
+Prueba o captura: `docs/evidencias/paso-24-wasm.png`. WASM cargó en 4 ms. En 10.000 cálculos, JavaScript tardó 1,4 ms y WASM 5,4 ms. WASM con carga tardó 9,4 ms. Ambos resultados coincidieron. También comprobé el respaldo con el botón «Simular fallo».
+Qué aprendí: los resultados de WASM y JavaScript coinc iden, pero en esta medición JavaScript fue más rápido. El tiempo de carga también afecta la comparación. ![alt text](image-4.png) ![alt text](image-5.png)
+Pendiente: commit
 
 ## Módulo 6 · Performance web
 

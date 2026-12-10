@@ -8,6 +8,7 @@ import { sumarCreditos } from "../../../packages/dominio/reclutar";
 import { useEquipo } from "./EquipoContext";
 import { serializarFiltros } from "../../../packages/dominio/filtros";
 import { EstadoCatalogo } from "./EstadoCatalogo";
+import { PotenciaEquipo } from "./PotenciaEquipo";
 export function App() {
   const [visible, setVisible] = useState(true);
 
@@ -125,7 +126,7 @@ function Catalogo() {
         </button>
 
         <p>Coste total: {costeTotal} créditos</p>
-        <p>Potencia: {resumen.potencia}</p>
+        <PotenciaEquipo equipo={equipo} />
         <p>Roles: {resumen.roles.join(", ") || "Sin roles"}</p>
 
         {equipo.map((heroe) => (
