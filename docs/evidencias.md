@@ -371,3 +371,10 @@ Pendiente: Promover la versión a producción, registrar su URL de producción y
   - Prueba: código aprobado por el comprobador del paso 33.
   - Aprendizaje: los estilos base usan los tokens del sistema para mantener una apariencia coherente y permitir el tema de formación.
   - Pendiente: integrar los cuatro archivos CSS en Vite y comprobar la aplicación con `npm run dev`.
+
+
+- ## Paso 34 — Contraste comprobable de la paleta
+  - Archivos y símbolos: `packages/estilos/contraste.ts` — `luminancia`, `contraste`, `cumpleAA`; `tests/contraste.test.ts`.
+  - Prueba: `npx vitest run tests/contraste.test.ts` — 6 pruebas aprobadas.
+  - Aprendizaje: la fórmula WCAG convierte los canales de color a luminancia lineal y calcula su razón de contraste.
+  - Decisión de diseño: el borde `#304243` sobre el fondo `#0c181a` tiene contraste 1.71; los campos usan `--color-borde-fuerte` para distinguirse mejor.
