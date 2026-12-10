@@ -378,3 +378,10 @@ Pendiente: Promover la versión a producción, registrar su URL de producción y
   - Prueba: `npx vitest run tests/contraste.test.ts` — 6 pruebas aprobadas.
   - Aprendizaje: la fórmula WCAG convierte los canales de color a luminancia lineal y calcula su razón de contraste.
   - Decisión de diseño: el borde `#304243` sobre el fondo `#0c181a` tiene contraste 1.71; los campos usan `--color-borde-fuerte` para distinguirse mejor.
+
+
+  ## Paso 35 — Tokens en la app Next.js
+  - Archivo y símbolos: `apps/web/app/globals.css`; `apps/web/app/layout.tsx` — imports del sistema de estilos y variables de DM Sans y Space Grotesk.
+  - Prueba: `cd apps/web && npm run build` — compilación y TypeScript completados sin errores. Revisión visual de la página principal en `http://localhost:3000/`.
+  - Qué aprendí: Next.js puede compartir los tokens de `packages/estilos` con Vite, y `next/font` proporciona las variables tipográficas.
+  - Pendiente: revisar una página de formación y confirmar el acento dorado. 
