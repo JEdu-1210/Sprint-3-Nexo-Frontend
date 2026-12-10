@@ -1,0 +1,146 @@
+.formacion {
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.encabezado,
+.distribucion {
+  max-width: var(--ancho-maximo);
+  margin-inline: auto;
+  padding-inline: var(--margen-pagina);
+}
+
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-4);
+  padding-block: var(--espacio-5);
+}
+
+.encabezado h1 {
+  margin: var(--espacio-2) 0;
+  font-size: var(--texto-titulo);
+}
+
+.encabezado p,
+.resumen p {
+  margin-block: var(--espacio-2);
+}
+
+.regreso,
+.detalle > button {
+  color: var(--color-acento);
+  font-size: var(--texto-sm);
+  text-decoration: underline;
+  text-underline-offset: var(--espacio-1);
+}
+
+.detalle > button {
+  padding: var(--espacio-2);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cuartel {
+  min-height: 25rem;
+  display: grid;
+  align-content: space-between;
+  gap: var(--espacio-5);
+  padding: var(--espacio-5) var(--margen-pagina);
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--color-fondo-profundo) 36%, transparent),
+      var(--color-fondo-profundo)
+    ),
+    url("/ciudad-misiones.png") center / cover;
+  border-block: 1px solid var(--color-borde);
+}
+
+.estado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-2);
+}
+
+.estado h2,
+.estado p {
+  margin: 0;
+  color: var(--color-acento);
+  font-size: var(--texto-xs);
+  letter-spacing: var(--interletra-etiqueta);
+  text-transform: uppercase;
+}
+
+.plazas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0;
+  gap: var(--espacio-4);
+  list-style: none;
+}
+
+.plaza {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  min-height: 9rem;
+  gap: var(--espacio-2);
+  padding: var(--espacio-3) var(--espacio-2) var(--espacio-5);
+  text-align: center;
+}
+
+.plaza::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: var(--espacio-6);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-superficie-activa) 65%, transparent);
+}
+
+.plaza a,
+.unidad {
+  display: grid;
+  justify-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-acento);
+  text-decoration: none;
+}
+
+.plaza a:hover {
+  text-decoration: underline;
+}
+
+.marca {
+  display: grid;
+  place-items: center;
+}
+.distribucion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 22rem);
+  align-items: start;
+  gap: var(--espacio-6);
+}
+
+.arsenal,
+.planificador {
+  min-width: 0;
+}
+
+@media (max-width: 56rem) {
+  .distribucion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

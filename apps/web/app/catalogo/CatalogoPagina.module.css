@@ -1,0 +1,117 @@
+.pagina {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin-inline: auto;
+  padding: var(--espacio-6) var(--margen-pagina) var(--espacio-8);
+}
+
+.encabezado {
+  padding-bottom: var(--espacio-4);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.encabezado p {
+  margin: 0;
+}
+
+.encabezado h1 {
+  margin: var(--espacio-2) 0 0;
+  font-size: var(--texto-titulo);
+}
+
+.pagina [data-acciones-catalogo] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--espacio-2);
+  margin-top: var(--espacio-4);
+}
+
+.pagina [data-acciones-catalogo] p {
+  margin: 0 auto 0 0;
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.pagina [data-acciones-catalogo] button,
+.pagina form button[type="button"],
+.pagina nav[aria-label="Páginas del catálogo"] button {
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pagina button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.pagina form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: var(--espacio-3);
+  margin-block: var(--espacio-4);
+  padding: var(--espacio-4);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+}
+
+.pagina form input,
+.pagina form select {
+  width: 100%;
+}
+
+.pagina [aria-label="Héroes disponibles"] > p[role="status"] {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.pagina [aria-label="Héroes disponibles"] > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--espacio-4);
+}
+
+.pagina [aria-label="Héroes disponibles"] article {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: none;
+}
+
+.pagina [aria-label="Héroes disponibles"] article > div:last-child {
+  flex: 1;
+}
+
+.pagina [aria-label="Héroes disponibles"] article button {
+  margin-top: auto;
+}
+
+.pagina nav[aria-label="Páginas del catálogo"] {
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 56rem) {
+  .pagina form,
+  .pagina [aria-label="Héroes disponibles"] > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 31rem) {
+  .pagina [aria-label="Héroes disponibles"] > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina form label {
+    grid-column: 1 / -1;
+  }
+}

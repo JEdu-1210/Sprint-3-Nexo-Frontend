@@ -5,7 +5,10 @@ import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { useEquipo } from "../context/equipo";
 import estilos from "./PanelEquipo.module.css";
 
-type Props = { heroes: Heroe[]; mision: Mision };
+type Props = {
+  heroes: Heroe[];
+  mision: Mision & { descripcion?: string; riesgo?: string };
+};
 
 export function PanelEquipo({ heroes, mision }: Props) {
   const { ids, despachar } = useEquipo();
@@ -29,11 +32,37 @@ export function PanelEquipo({ heroes, mision }: Props) {
     problemas.push(`Faltan ${mision.objetivo - potencia} puntos de potencia.`);
   if (faltan.length) problemas.push(`Roles pendientes: ${faltan.join(", ")}.`);
   return (
-    <aside className={`panel-equipo ${estilos.panel}`} aria-label="Tu equipo">
-      <p className="kicker">
-        Misión {mision.id} · {ids.length} de 4 héroes
-      </p>
-      <h2>Tu escuadrón</h2>
+    <aside className={`panel-equipo ${estilos.panel}`} aria-label="Planificador de misión">
+      <header>
+        <div className={estilos.encabezado}>
+          <p className="kicker">Planificador de misión</p>
+          <span className={estilos.estado}>
+            {problemas.length ? "En preparación" : "Equipo listo"}
+          </span>
+        </div>
+        <h2>{mision.nombre}</h2>
+        {mision.descripcion && <p className={estilos.descripcion}>{mision.descripcion}</p>}
+      </header>
+
+      <details className={estilos.requisitos}>
+        <summary>Ver requisitos de esta misión</summary>
+        <p>Incluye de dos a cuatro héroes distintos y al menos uno de cada rol obligatorio.</p>
+      </details>
+      <div className={estilos.ficha}>
+        <p>2–4 héroes · Máx. {mision.presupuesto} cr. · Mín. {mision.objetivo} pts</p>
+        <p>Roles: <strong>{mision.rolesRequeridos.join(" + ") || "Sin roles obligatorios"}</strong></p>
+      </div>
+      <dl className={estilos.datos}>
+        {mision.riesgo && <div><dt>Riesgo</dt><dd>{mision.riesgo}</dd></div>}
+        <div><dt>Objetivo</dt><dd>{mision.objetivo} pts</dd></div>
+      </dl>
+
+      <div className={estilos.formacion}>
+        <h3>Tu formación <span>{ids.length}/4</span></h3>
+        <button type="button" disabled={!ids.length} onClick={() => despachar({ tipo: "vaciar" })}>
+          Vaciar
+        </button>
+      </div>
       <ol className={estilos.puestos}>
         {Array.from({ length: 4 }, (_, i) => {
           const id = ids[i];
@@ -41,9 +70,9 @@ export function PanelEquipo({ heroes, mision }: Props) {
           const nombre = heroe?.nombre ?? `Héroe ${id} no disponible`;
           return (
             <li key={i}>
-              <span className={estilos.numero}>{i + 1}</span>
+              <span className={estilos.numero} aria-hidden="true">{id === undefined ? "+" : i + 1}</span>
               {id === undefined ? (
-                <span>Puesto libre</span>
+                <span>Recluta un agente</span>
               ) : (
                 <>
                   <div>
@@ -67,30 +96,17 @@ export function PanelEquipo({ heroes, mision }: Props) {
           );
         })}
       </ol>
-      <button
-        type="button"
-        disabled={!ids.length}
-        onClick={() => despachar({ tipo: "vaciar" })}
-      >
-        Vaciar equipo
-      </button>
-      <h3>Requisitos de la misión</h3>
-      <dl>
-        <div>
-          <dt>Coste</dt>
-          <dd>
-            {coste} / {mision.presupuesto} créditos
-          </dd>
+      <div className={estilos.mediciones}>
+        <div data-excedido={saldo < 0}>
+          <p>Presupuesto <span><strong>{coste}</strong> / {mision.presupuesto} cr.</span></p>
+          <progress aria-label="Presupuesto utilizado" max={Math.max(1, mision.presupuesto)} value={coste} />
         </div>
         <div>
-          <dt>Potencia</dt>
-          <dd>
-            {potencia} / {mision.objetivo}
-          </dd>
+          <p>Potencia del equipo <span><strong>{potencia}</strong> / {mision.objetivo}</span></p>
+          <progress aria-label="Potencia alcanzada" max={Math.max(1, mision.objetivo)} value={potencia} />
         </div>
-      </dl>
-      <p>Roles del equipo: {roles.join(", ") || "Sin roles"}</p>
-      <p>Roles requeridos: {mision.rolesRequeridos.join(", ") || "Ninguno"}</p>
+      </div>
+      <p className={estilos.roles}>Roles del equipo: {roles.join(", ") || "Sin roles"}</p>
       <div
         role="status"
         aria-atomic="true"
@@ -107,6 +123,10 @@ export function PanelEquipo({ heroes, mision }: Props) {
           <strong>El equipo cumple los requisitos de la misión.</strong>
         )}
       </div>
+      <footer className={estilos.pie}>
+        <p className="kicker">Preparando el despliegue</p>
+        <a className="boton-primario" href="#arsenal">Volver al arsenal <span aria-hidden="true">↗</span></a>
+      </footer>
     </aside>
   );
 }

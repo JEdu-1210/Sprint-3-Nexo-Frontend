@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useSesion } from "../../context/sesion";
 import { iniciarSesion, registrarUsuario } from "../../lib/autenticacion";
 import css from "../../components/Acceso.module.css";
+import { useRouter } from "next/navigation";
 export default function Ingresar() {
+    const router = useRouter();
   const { sesion, guardarSesion, verificar, ocupado, aviso } = useSesion();
   const [registro, setRegistro] = useState(false);
   const [cargando, setCargando] = useState(false);
@@ -31,6 +33,11 @@ export default function Ingresar() {
       form.reset();
       setRegistro(false);
       guardarSesion(resultado);
+      const volver = new URLSearchParams(window.location.search).get("volver");
+
+      if (volver === "coordinacion") {
+        router.replace("/coordinacion");
+      }
     } catch (e) {
       setError(
         e instanceof Error
