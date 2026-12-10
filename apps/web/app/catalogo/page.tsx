@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import { esquemaCatalogo } from "../../../../packages/dominio/estado";
 import type { Heroe } from "../../../../packages/dominio/tipos";
-import { FiltrosCatalogo } from "../../components/FiltrosCatalogo";
+import { CatalogoPublico } from "../../components/CatalogoPublico";
 import { obtenerHeroes } from "../../lib/servicios";
 import Loading from "./loading";
 
@@ -36,7 +36,7 @@ async function ListaHeroes() {
     )
       throw new Error("Página siguiente inválida");
   }
-  return <FiltrosCatalogo heroes={heroes} porPagina={6} />;
+  return <CatalogoPublico iniciales={heroes} />;
 }
 
 export default function Catalogo() {
