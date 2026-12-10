@@ -23,6 +23,14 @@ jobs:
       - name: Instalar dependencias de la raíz
         run: npm ci
 
+      - name: Instalar dependencias de Next.js
+        working-directory: apps/web
+        run: npm ci
+
+      - name: Instalar dependencias del laboratorio de signals
+        working-directory: labs/signals
+        run: npm ci
+
       - name: Revisar el código
         run: npm run lint
 
@@ -35,17 +43,9 @@ jobs:
       - name: Compilar el proyecto principal
         run: npm run build
 
-      - name: Instalar dependencias de Next.js
-        working-directory: apps/web
-        run: npm ci
-
       - name: Compilar la aplicación Next.js
         working-directory: apps/web
         run: npm exec -- next build
-
-      - name: Instalar dependencias del laboratorio de signals
-        working-directory: labs/signals
-        run: npm ci
 
       - name: Compilar el laboratorio de signals
         working-directory: labs/signals
