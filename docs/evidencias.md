@@ -358,3 +358,9 @@ Pendiente: Promover la versión a producción, registrar su URL de producción y
   - Prueba: código aprobado por el comprobador del paso 31.
   - Aprendizaje: los tokens semánticos apuntan a los colores primitivos. Así, `.tema-formacion` cambia el acento, el hover y el foco a dorado sin duplicar estilos.
   - Pendiente: integrar estos tokens en los componentes de la aplicación.
+
+  - ## Paso 32 — Escalas de texto, espacio y movimiento
+  - Archivo y símbolos: `packages/estilos/escalas.css` — `:root`.
+  - Prueba: código aprobado por el comprobador del paso 32.
+  - Aprendizaje: los tamaños y espacios usan `rem`, los títulos usan `clamp()` y el resto de medidas se centraliza en tokens.
+  - Pendiente: comprobar en el paso 33 que texto y espacios escalan con el tamaño base de 20px.
