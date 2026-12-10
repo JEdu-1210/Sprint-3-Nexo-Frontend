@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "next build",
     "preview": "vite preview"
   },
   "devDependencies": {
     "@preact/signals-core": "^1.14.5",
     "@preact/signals-react": "^3.12.0",
+    "@types/node": "^26.6.11",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
     "eslint-config-next": "^16.5.1",
