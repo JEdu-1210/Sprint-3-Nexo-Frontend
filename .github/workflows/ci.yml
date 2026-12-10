@@ -33,6 +33,13 @@ jobs:
 
       - name: Revisar el código
         run: npm run lint
+              - name: Revisar Next.js
+        working-directory: apps/web
+        run: npm exec eslint .
+
+      - name: Revisar signals
+        working-directory: labs/signals
+        run: npm exec eslint .
 
       - name: Comprobar los tipos
         run: npm run typecheck

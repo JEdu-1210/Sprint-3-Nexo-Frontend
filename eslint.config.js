@@ -7,11 +7,13 @@ import tseslint from "typescript-eslint";
 export default [
   {
     ignores: [
-      "**/dist/**",
-      "**/node_modules/**",
-      "**/.next/**",
-      "**/coverage/**",
-      ".github/modernize/.runtime/**",
+       "**/dist/**",
+  "**/node_modules/**",
+  "**/.next/**",
+  "**/coverage/**",
+  "apps/web/**",
+  "labs/signals/**",
+  ".github/modernize/.runtime/**",
     ],
   },
   js.configs.recommended,
