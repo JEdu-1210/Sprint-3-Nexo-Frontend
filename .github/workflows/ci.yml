@@ -1,0 +1,59 @@
+name: CI de NEXO
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Instalar dependencias de la raíz
+        run: npm ci
+
+      - name: Instalar dependencias de Next.js
+        working-directory: apps/web
+        run: npm ci
+
+      - name: Instalar dependencias del laboratorio de signals
+        working-directory: labs/signals
+        run: npm ci
+
+      - name: Revisar el código
+        run: npm run lint
+              - name: Revisar Next.js
+        working-directory: apps/web
+        run: npm exec eslint .
+
+      - name: Revisar signals
+        working-directory: labs/signals
+        run: npm exec eslint .
+
+      - name: Comprobar los tipos
+        run: npm run typecheck
+
+      - name: Ejecutar las pruebas
+        run: npm test -- --run
+
+      - name: Compilar el proyecto principal
+        run: npm run build
+
+      - name: Compilar la aplicación Next.js
+        working-directory: apps/web
+        run: npm exec -- next build
+
+      - name: Compilar el laboratorio de signals
+        working-directory: labs/signals
+        run: npm run build

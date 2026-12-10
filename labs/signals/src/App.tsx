@@ -105,11 +105,15 @@ export default function App() {
         (item) => item.nombre === heroe.nombre,
       );
       presupuesto.retirar(indice);
+            // eslint-disable-next-line react-hooks/immutability -- Preact signals se actualizan mediante .value
       equipoSignals.value = equipoSignals.value.filter(
         (item) => item.nombre !== heroe.nombre,
       );
-    } else {
+    } 
+    
+    else {
       presupuesto.añadir(heroe.coste);
+            // eslint-disable-next-line react-hooks/immutability -- Preact signals se actualizan mediante .value
       equipoSignals.value = [...equipoSignals.value, heroe];
     }
   }

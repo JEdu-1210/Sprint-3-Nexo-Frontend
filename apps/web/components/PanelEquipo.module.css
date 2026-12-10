@@ -1,9 +1,9 @@
 .panel {
-  border: 1px solid #405554;
+  border: 1px solid var(--color-borde);
   border-radius: 1rem;
   padding: 1rem;
-  color: #edf6f1;
-  background: #122325;
+  	color: var(--color-texto);
+  	background: var(--color-superficie);
   overflow-wrap: anywhere;
   margin-bottom: 1rem;
 }
@@ -21,22 +21,22 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.65rem;
-  border-bottom: 1px solid #415653;
+  	border-bottom: 1px solid var(--color-borde);
   min-height: 3.8rem;
   padding: 0.55rem 0;
 }
 .numero {
-  color: #f8d381;
+  color: var(--color-acento);
   font-weight: bold;
 }
 .puestos small {
   display: block;
-  color: #bed0ce;
+  	color: var(--color-texto-suave)
 }
 .panel button {
-  background: #233b3b;
-  color: #fff;
-  border: 1px solid #839a97;
+  	background: var(--color-superficie-activa);
+  	color: var(--color-texto);
+  border: 1px solid var(--color-borde-fuerte);
   cursor: pointer;
   padding: 0.55rem 0.7rem;
   border-radius: 0.5rem;
@@ -46,7 +46,7 @@
   cursor: default;
 }
 .panel button:focus-visible {
-  outline: 3px solid #f8d381;
+  	outline: 2px solid var(--color-foco);
   outline-offset: 3px;
 }
 .panel dl div {
@@ -61,8 +61,8 @@
 }
 .aviso {
   padding: 0.8rem;
-  background: #362c1a;
-  color: #ffe09a;
+  background: var(--color-fondo-aviso);
+  color: var(--color-texto-aviso);
   border-radius: 0.55rem;
   line-height: 1.5;
 }
@@ -71,6 +71,6 @@
   padding-left: 1.15rem;
 }
 .aviso[data-valido="true"] {
-  background: #213c2b;
-  color: #d5fa9f;
+  	background: var(--color-fondo-exito);
+  color: var(--color-texto-exito);
 }

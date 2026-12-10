@@ -1,88 +1,102 @@
 .cabecera {
-  padding: 1rem 4%;
-  background: #0c1617;
-  color: #f4f8ef;
+  padding: var(--espacio-4) var(--margen-pagina);
+  background: var(--color-fondo);
+  color: var(--color-texto);
 }
+
 .cabecera nav {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.1rem;
-  max-width: 72rem;
+  gap: var(--espacio-4);
+  max-width: var(--ancho-maximo);
   margin: auto;
 }
+
 .cabecera strong {
-  font-size: 1.5rem;
+  font-size: var(--texto-lg);
 }
+
 .cabecera a {
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+
 .cabecera a[aria-current],
 .cabecera a:hover,
 .acceso a {
-  color: #cdf182;
+  color: var(--color-acento);
   text-decoration: underline;
-  text-underline-offset: 0.35rem;
+  text-underline-offset: var(--espacio-1);
 }
+
 .acceso {
   max-width: 28rem;
-  margin: 2rem auto;
-  background: #122526;
-  color: #edf5ed;
-  border-radius: 1rem;
-  padding: clamp(1rem, 5vw, 2.2rem);
+  margin: var(--espacio-6) auto;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  border-radius: var(--radio-lg);
+  padding: var(--espacio-5);
   overflow-wrap: anywhere;
 }
+
 .acceso h1 {
-  font-size: 2rem;
+  font-size: var(--texto-titulo);
 }
+
 .acceso label {
   display: grid;
-  gap: 0.5rem;
-  margin: 1rem 0;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0;
 }
+
 .acceso input {
   min-width: 0;
   font: inherit;
-  color: white;
-  background: #0b1719;
-  border: 1px solid #89a9a5;
-  border-radius: 0.5rem;
-  padding: 0.8rem;
+  color: var(--color-texto);
+  background: var(--color-fondo-profundo);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-3);
 }
+
 .acceso button,
 .cabecera button {
   font: inherit;
-  color: #102023;
-  background: #cdf182;
+  color: var(--color-sobre-acento);
+  background: var(--color-acento);
   border: none;
-  border-radius: 0.5rem;
-  padding: 0.7rem 1rem;
+  border-radius: var(--radio-sm);
+  padding: var(--espacio-2) var(--espacio-4);
   cursor: pointer;
 }
+
 .acceso button {
   display: block;
-  margin: 1rem 0;
+  margin: var(--espacio-4) 0;
 }
+
 .acceso .cambio {
   background: transparent;
-  color: #cdf182;
+  color: var(--color-acento);
   text-decoration: underline;
   padding-left: 0;
 }
+
 .acceso button:disabled,
 .cabecera button:disabled {
   opacity: 0.7;
   cursor: wait;
 }
+
 .acceso [role="alert"],
 .cabecera [role="alert"] {
-  color: #ffbda3;
+  color: var(--color-texto-peligro);
 }
+
 .acceso :focus-visible,
 .cabecera :focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
+  outline: 2px solid var(--color-foco);
+  outline-offset: var(--espacio-1);
 }
