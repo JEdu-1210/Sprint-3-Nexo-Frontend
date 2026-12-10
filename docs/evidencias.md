@@ -309,35 +309,46 @@ Pendiente: commit
 
 ## Módulo 6 · Performance web
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: apps/web/lib/cacheCatalogo.ts · crearCacheCatalogo.
+Prueba o captura: npx vitest run pasó 21 de 21 pruebas, incluidas las 4 de tests/cacheCatalogo.test.ts. npm run typecheck terminó sin errores. Inicié Next.js con npx next dev y /catalogo respondió 200.
+Qué aprendí: La caché reutiliza una carga pendiente o exitosa. Al invalidarla, la siguiente consulta vuelve a cargar el catálogo. Las peticiones de un componente de servidor no aparecen como llamadas directas a la API en el Network del navegador.
+Pendiente: Probar el botón Actualizar, registrar cuántas peticiones y cuánto tarda antes y después, y medir Lighthouse tres veces en las mismas condiciones.
 
 ## Módulo 6 · Desarrollo asistido por IA
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: packages/dominio/normalizarIds.ts · normalizarIds.
+Prueba o captura: Ejecuté npx vitest run desde nexo-taller. Pasaron 21 de 21 pruebas. Las dos de normalizarIds comprobaron que devuelve [] para entradas que no son arreglos y que conserva los enteros positivos únicos en su orden original. npm run typecheck terminó sin errores.
+Qué aprendí: Convertir con Number cambia el significado de la entrada. Por ejemplo, true se convierte en 1 y podría seleccionar un héroe que nadie eligió. Por eso valido cada ID antes de añadirlo al Set.
+Pendiente: Commit
 
 ## Módulo 6 · CI/CD y DevOps
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: .github/workflows/ci.yml · job verificar.
+
+Prueba o captura: Ejecuciones de GitHub Actions para la rama paso-27-ci. Se observó un resultado rojo durante la instalación o el lint. La ejecución no llegó a completar el pipeline.
+
+Qué aprendí: El workflow ejecuta los pasos en orden y se detiene cuando uno falla. Cada proyecto necesita sus dependencias instaladas y su configuración de lint compatible con la estructura del repositorio.
+
+Pendiente: Corregir el workflow, guardar el enlace de una ejecución verde y comprobar que una prueba fallida detenga la compilación. La ejecución roja que tengo no demuestra todavía que falló una prueba.
 
 ## Módulo 6 · Despliegue en producción
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Archivo y símbolo: scripts/comprobarPublicacion.ts · función comprobarPublicacion.
+
+Prueba o captura: En el despliegue Preview de Vercel, el script devolvió { lista: true, frontend: 200, api: 200 }. También cargaron /heroes/1 y la pantalla de Mis equipos.
+
+Qué aprendí: Puedo revisar el estado del frontend publicado y el de salud de la API de forma independiente. La función conserva ambos resultados y marca lista como true cuando ambos responden 200.
+
+Pendiente: Promover la versión a producción, registrar su URL de producción y completar la prueba de humo y el ensayo de rollback. La URL probada hasta ahora es de Preview.
 
 ## Módulo 6 · Profesionalización frontend
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+- Archivo y símbolo: packages/dominio/revisarEntrega.ts · revisarEntrega.
+- Prueba o captura: Captura de la comprobación aprobada. El verificador revisó pasos ausentes, campos vacíos, duplicados y que los pasos 1–29 completos devuelvan lista: true.
+- Qué aprendí: Una evidencia cuenta si hay exactamente una para ese paso y sus campos ruta, simbolo y prueba tienen texto después de recortar espacios.
+- Pendiente: Completar docs/evidencias.md con las 29 evidencias reales, ejecutar el README desde cero, registrar feedback y una mejora, y preparar la defensa de cinco minutos.
+
+## Paso 30
+- Archivo y símbolo: packages/estilos/primitivos.css · :root.
+- Prueba o captura: La plataforma aprobó los 20 tokens. Inspeccioné un botón de la referencia y su color coincide con --nexo-lima-300, #c9ee85.
+- Qué aprendí: Los tokens primitivos guardan valores como colores y familias tipográficas. Los componentes usarán los nombres semánticos del paso 31.
