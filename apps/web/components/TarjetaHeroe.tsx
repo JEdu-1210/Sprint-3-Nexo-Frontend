@@ -4,6 +4,7 @@ import type { Heroe } from "../../../packages/dominio/tipos";
 import { useEquipo } from "../context/equipo";
 import { EnlaceHeroe } from "./EnlaceHeroe";
 import estilos from "./Catalogo.module.css";
+import styles from "./TarjetaHeroe.module.css";
 
 type Props = { heroe: Heroe; seleccionada?: boolean };
 
@@ -19,8 +20,7 @@ export function TarjetaHeroe({ heroe, seleccionada }: Props) {
   };
   return (
     <article
-      className={estilos.tarjeta}
-      data-seleccionada={seleccionada ?? dentro}
+      className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}
     >
       {arte && (
         <div
@@ -34,21 +34,18 @@ export function TarjetaHeroe({ heroe, seleccionada }: Props) {
           }}
         />
       )}
-      <div className={estilos.ficha}>
-        <small>{heroe.rol}</small>
-        <h2>
+      <div className={styles.cuerpo}>
+        <small className={styles.rol}>{heroe.rol}</small>
+
+        <h2 className={styles.nombre}>
           <EnlaceHeroe heroe={heroe} />
         </h2>
+
         <p>{heroe.coste} créditos</p>
-        <dl>
-          {Object.entries(estadisticas).map(([nombre, valor]) => (
-            <div key={nombre}>
-              <dt>{nombre}</dt>
-              <dd>{valor}</dd>
-            </div>
-          ))}
-        </dl>
+        {/* conserva aquí la lista de estadísticas */}
+
         <button
+          className="boton-primario"
           type="button"
           disabled={llena}
           onClick={() =>
