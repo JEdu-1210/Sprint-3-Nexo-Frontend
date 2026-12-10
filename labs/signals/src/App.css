@@ -1,0 +1,58 @@
+body {
+  margin: 0;
+  background: #081619;
+  color: #eff7f7;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+
+main {
+  max-width: 900px;
+  margin: 7vh auto;
+  padding: 1.25rem;
+}
+
+.kicker {
+  color: #caf77e;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.botones,
+.columnas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.panel {
+  flex: 1 1 260px;
+  padding: 1.3rem;
+  background: #13292c;
+  border: 1px solid #385356;
+  border-radius: 1rem;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  color: #102220;
+  background: #caf77e;
+  border: 0;
+  border-radius: 0.55rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+small {
+  color: #c0d4d5;
+}

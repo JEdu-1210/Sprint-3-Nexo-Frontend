@@ -294,11 +294,11 @@ Qué aprendí: las consultas GraphQL leen datos y las mutaciones los modifican. 
 Pendiente: Commits
 
 ## Módulo 4 · Reactividad y signals
-
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+Requisito: calcular presupuesto y potencia derivados, permitir reclutar y retirar héroes, y comparar Signals con React Context.
+Archivo y símbolo: `labs/signals/src/presupuesto.ts` — `crearPresupuesto`; `labs/signals/src/App.tsx` — comparación entre Signals y React Context.
+Prueba o captura: `docs/evidencias/paso-23-signals.png`. La captura muestra ambos paneles con 31 créditos disponibles y potencia 147. `npm run build` en `labs/signals` terminó correctamente. ![alt text](image-3.png)
+Qué aprendí: `computed` recalcula el saldo y la potencia a partir de señales. React Context también actualiza los valores, y el Profiler permite observar las actualizaciones de los componentes.
+Pendiente: Commit
 
 ## Módulo 6 · WebAssembly
 
