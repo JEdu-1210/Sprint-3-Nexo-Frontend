@@ -17,5 +17,11 @@
     "react-dom": "^18.3.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "next": "^16.5.1",
+    "react-hook-form": "^7.93.0",
+    "zod": "^4.6.7"
   }
 }
