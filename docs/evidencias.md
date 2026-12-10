@@ -364,3 +364,10 @@ Pendiente: Promover la versión a producción, registrar su URL de producción y
   - Prueba: código aprobado por el comprobador del paso 32.
   - Aprendizaje: los tamaños y espacios usan `rem`, los títulos usan `clamp()` y el resto de medidas se centraliza en tokens.
   - Pendiente: comprobar en el paso 33 que texto y espacios escalan con el tamaño base de 20px.
+
+
+  - ## Paso 33 — Estilos base globales
+  - Archivos y símbolos: `packages/estilos/base.css` — `body`, títulos, `:focus-visible`, `.kicker`, `.boton-primario`, `.superficie` y movimiento reducido.
+  - Prueba: código aprobado por el comprobador del paso 33.
+  - Aprendizaje: los estilos base usan los tokens del sistema para mantener una apariencia coherente y permitir el tema de formación.
+  - Pendiente: integrar los cuatro archivos CSS en Vite y comprobar la aplicación con `npm run dev`.
